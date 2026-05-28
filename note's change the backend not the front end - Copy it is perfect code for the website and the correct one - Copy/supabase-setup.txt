@@ -1,0 +1,38 @@
+Supabase setup (free tier, no credit card)
+
+1. Go to https://supabase.com and sign up (free).
+2. New project → name it campus-notes → set a database password → Create.
+3. Wait until the project is ready.
+
+4. Get API keys:
+   Project Settings (gear) → API Keys
+   - Project URL: https://YOUR_REF.supabase.co (NOT the /rest/v1/ link)
+   - Publishable key (sb_publishable_...) → paste into js/supabase.js
+   - NEVER put Secret key (sb_secret_...) in website code — server only
+
+5. Create storage bucket:
+   Storage → New bucket
+   - Name: notes
+   - Public bucket: ON
+   - Create bucket
+
+6. Storage policies (Storage → Policies → notes → New policy, or SQL Editor):
+
+Run this in SQL Editor → Run:
+
+-- Public read for all files in the notes bucket
+CREATE POLICY "Public read notes"
+ON storage.objects FOR SELECT
+USING (bucket_id = 'notes');
+
+-- Allow uploads into the notes bucket (logged-in users use the site; anon key is public)
+CREATE POLICY "Allow note uploads"
+ON storage.objects FOR INSERT
+TO anon, authenticated
+WITH CHECK (bucket_id = 'notes');
+
+7. Redeploy your site to Netlify (drag folder or git push).
+
+8. Test: Login → Upload → pick a PDF → Upload.
+
+Free tier: about 1 GB storage — enough for a class notes library.

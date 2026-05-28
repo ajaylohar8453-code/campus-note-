@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Rapid Academic Exchange - Home</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700;800;900&amp;family=Inter:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary-fixed": "#70fbc4",
+                        "surface": "#f8f9fa",
+                        "on-error": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-primary": "#50dea9",
+                        "on-primary-container": "#00412d",
+                        "on-primary-fixed-variant": "#005139",
+                        "error": "#ba1a1a",
+                        "secondary-fixed-dim": "#ecc228",
+                        "outline": "#6c7a72",
+                        "surface-bright": "#f8f9fa",
+                        "surface-dim": "#d9dadb",
+                        "tertiary-fixed-dim": "#bec6e0",
+                        "surface-tint": "#006c4d",
+                        "tertiary-container": "#9aa2bb",
+                        "secondary-container": "#fed33a",
+                        "on-tertiary-fixed": "#131b2e",
+                        "tertiary-fixed": "#dae2fd",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed": "#ffe082",
+                        "on-surface-variant": "#3c4a42",
+                        "primary-container": "#12b886",
+                        "inverse-surface": "#2e3132",
+                        "on-tertiary-container": "#31384d",
+                        "secondary": "#725c00",
+                        "inverse-on-surface": "#f0f1f2",
+                        "tertiary": "#565e74",
+                        "background": "#f8f9fa",
+                        "surface-container": "#edeeef",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed": "#002115",
+                        "surface-container-low": "#f3f4f5",
+                        "on-surface": "#191c1d",
+                        "on-secondary-fixed": "#231b00",
+                        "on-background": "#191c1d",
+                        "on-secondary-container": "#715b00",
+                        "primary-fixed-dim": "#50dea9",
+                        "on-secondary-fixed-variant": "#564500",
+                        "on-primary": "#ffffff",
+                        "surface-container-high": "#e7e8e9",
+                        "on-error-container": "#93000a",
+                        "on-tertiary": "#ffffff",
+                        "primary": "#006c4d",
+                        "outline-variant": "#bbcac0",
+                        "surface-container-highest": "#e1e3e4",
+                        "on-tertiary-fixed-variant": "#3f465c",
+                        "surface-variant": "#e1e3e4"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        "margin-mobile": "16px",
+                        "container-max": "1280px",
+                        "margin-desktop": "32px",
+                        "stack-md": "16px",
+                        "gutter": "16px",
+                        "stack-sm": "8px",
+                        "stack-lg": "32px"
+                    },
+                    fontFamily: {
+                        "body-md": ["Inter"],
+                        "headline-lg-mobile": ["Hanken Grotesk"],
+                        "label-sm": ["Inter"],
+                        "headline-xl": ["Hanken Grotesk"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "title-md": ["Inter"]
+                    },
+                    fontSize: {
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "1.2", "fontWeight": "800" }],
+                        "label-sm": ["12px", { "lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "700" }],
+                        "headline-xl": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "800" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "title-md": ["18px", { "lineHeight": "1.4", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .hard-shadow {
+            box-shadow: 4px 4px 0px 0px rgba(0,0,0,1);
+        }
+        .hard-shadow-sm {
+            box-shadow: 2px 2px 0px 0px rgba(0,0,0,1);
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md pt-24 pb-24 md:pb-0 min-h-screen flex flex-col items-center">
+<!-- TopNavBar (Shared Component) -->
+<nav class="fixed top-0 left-0 w-full z-50 flex flex-col items-center px-margin-mobile py-stack-md bg-surface border-b-2 border-outline-variant shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+<div class="flex justify-between items-center w-full max-w-container-max">
+<!-- Search Bar On Left logic mentioned in JSON but overridden by standard mobile app layout: Logo left, actions right. Wait, JSON says "search_bar": "on_left" -->
+<div class="flex items-center gap-4">
+<div class="font-headline-lg-mobile text-headline-lg-mobile font-extrabold text-primary md:font-headline-lg md:text-headline-lg">Rapid Exchange</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-primary hover:bg-primary-container p-2 rounded-full transition-colors active:translate-y-1 active:shadow-none duration-100 flex items-center justify-center">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">notifications</span>
+</button>
+<button class="text-primary hover:bg-primary-container p-2 rounded-full transition-colors active:translate-y-1 active:shadow-none duration-100 flex items-center justify-center">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">shopping_cart</span>
+</button>
+<div class="w-10 h-10 rounded-full border-2 border-outline overflow-hidden hard-shadow-sm ml-2">
+<img alt="User profile" class="w-full h-full object-cover" data-alt="A brightly lit, high-contrast headshot of a smiling young university student wearing a vibrant primary-colored jacket. The background is a clean, minimal, white studio backdrop. The lighting is soft but direct, creating a vivid, energetic mood suitable for a modern delivery-style app profile picture." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCNEUrp7-gmzRr78vNy2_eerOMBsey7KBs5R46_v9LXuo-eoL2sIRV8jdGN834In17qm8_qfmUx953wWcFJ8yeYLwNongUhosNpQBNAD3NOa7Z3CskrsYkOXbP4jULb0WnRUmFd54quniRiexqPkMa5-fYxf28daZTg629eH8t6-a_dhG4Do9Nm9vvXYxSoODb1R76fQ-IzvYox0PsXhQtPvnY3bxp8tq0NpbOJAbJ6VqYiUGKealy81qs49SCRfWO5wxa_279ACwGF"/>
+</div>
+</div>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="w-full max-w-container-max px-margin-mobile md:px-margin-desktop flex flex-col gap-8 flex-1">
+<!-- Hero & Search Section -->
+<section class="mt-4 flex flex-col gap-6">
+<h1 class="font-headline-xl text-headline-xl text-on-surface md:w-2/3">Find it fast.<br/><span class="text-primary">Acing it faster.</span></h1>
+<!-- Massive Search Bar -->
+<div class="relative w-full group">
+<input class="w-full h-16 pl-14 pr-4 bg-surface-container-lowest border-2 border-outline text-on-surface font-title-md text-title-md rounded-xl hard-shadow focus:outline-none focus:border-primary focus:ring-0 transition-all placeholder:text-on-surface-variant" placeholder="Search by subject, note name, or semester..." type="text"/>
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-primary text-[32px] pointer-events-none" style="font-variation-settings: 'FILL' 1;">search</span>
+<button class="absolute right-2 top-2 bottom-2 bg-primary text-on-primary px-6 rounded-lg font-label-sm text-label-sm hover:bg-primary-container hover:text-on-primary-container active:translate-y-1 active:shadow-none hard-shadow-sm transition-all flex items-center justify-center">
+                    FIND
+                </button>
+</div>
+</section>
+<!-- Semester Navigation Grid -->
+<section class="flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Jump to Semester</h2>
+</div>
+<div class="grid grid-cols-4 md:grid-cols-8 gap-3 md:gap-4">
+<!-- Active Semester -->
+<button class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-xl p-3 border-2 border-outline hard-shadow active:translate-y-1 active:shadow-none transition-all gap-2">
+<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;">school</span>
+<span class="font-label-sm text-label-sm">SEM 1</span>
+</button>
+<!-- Inactive Semesters -->
+<button class="flex flex-col items-center justify-center bg-surface-container text-on-surface rounded-xl p-3 border-2 border-outline hover:bg-primary-container hover:text-on-primary-container hard-shadow-sm active:translate-y-1 active:shadow-none transition-all gap-2">
+<span class="material-symbols-outlined text-[28px]">science</span>
+<span class="font-label-sm text-label-sm">SEM 2</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-surface-container text-on-surface rounded-xl p-3 border-2 border-outline hover:bg-primary-container hover:text-on-primary-container hard-shadow-sm active:translate-y-1 active:shadow-none transition-all gap-2">
+<span class="material-symbols-outlined text-[28px]">calculate</span>
+<span class="font-label-sm text-label-sm">SEM 3</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-surface-container text-on-surface rounded-xl p-3 border-2 border-outline hover:bg-primary-container hover:text-on-primary-container hard-shadow-sm active:translate-y-1 active:shadow-none transition-all gap-2">
+<span class="material-symbols-outlined text-[28px]">menu_book</span>
+<span class="font-label-sm text-label-sm">SEM 4</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-surface-container text-on-surface rounded-xl p-3 border-2 border-outline hover:bg-primary-container hover:text-on-primary-container hard-shadow-sm active:translate-y-1 active:shadow-none transition-all gap-2">
+<span class="material-symbols-outlined text-[28px]">code_blocks</span>
+<span class="font-label-sm text-label-sm">SEM 5</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-surface-container text-on-surface rounded-xl p-3 border-2 border-outline hover:bg-primary-container hover:text-on-primary-container hard-shadow-sm active:translate-y-1 active:shadow-none transition-all gap-2">
+<span class="material-symbols-outlined text-[28px]">architecture</span>
+<span class="font-label-sm text-label-sm">SEM 6</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-surface-container text-on-surface rounded-xl p-3 border-2 border-outline hover:bg-primary-container hover:text-on-primary-container hard-shadow-sm active:translate-y-1 active:shadow-none transition-all gap-2 hidden md:flex">
+<span class="material-symbols-outlined text-[28px]">psychology</span>
+<span class="font-label-sm text-label-sm">SEM 7</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-surface-container text-on-surface rounded-xl p-3 border-2 border-outline hover:bg-primary-container hover:text-on-primary-container hard-shadow-sm active:translate-y-1 active:shadow-none transition-all gap-2 hidden md:flex">
+<span class="material-symbols-outlined text-[28px]">workspace_premium</span>
+<span class="font-label-sm text-label-sm">SEM 8</span>
+</button>
+</div>
+</section>
+<!-- Trending Notes (Horizontal Scroll) -->
+<section class="flex flex-col gap-4 mb-8">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[28px]" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Trending Notes</h2>
+</div>
+<button class="font-label-sm text-label-sm text-primary hover:underline">VIEW ALL</button>
+</div>
+<!-- Horizontal Scroll Container -->
+<div class="flex overflow-x-auto hide-scrollbar gap-6 pb-4 -mx-margin-mobile px-margin-mobile md:mx-0 md:px-0">
+<!-- Note Card 1 -->
+<div class="min-w-[280px] w-[280px] md:min-w-[320px] bg-surface-container-lowest border-2 border-outline rounded-xl flex flex-col hard-shadow overflow-hidden flex-shrink-0 relative group">
+<div class="absolute top-3 right-3 z-10 bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full font-label-sm text-label-sm border border-outline shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+                        FREE
+                    </div>
+<div class="h-40 bg-surface-container-high relative border-b-2 border-outline">
+<img alt="Notes thumbnail" class="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity" data-alt="A vivid, high-contrast overhead shot of neatly arranged handwritten physics notes on bright white paper. A bright yellow highlighter and a sleek black pen sit diagonally across the page. The lighting is crisp and even, simulating a bright desktop lamp to give a hyper-efficient, academic delivery app aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBLI2uwx5tST53UQFmj7hJ0_E_X065F9ow6Mi6q4HuCEWw_ZL10_g5d3L1gQjvc2jaT8snw2yNoQLfWJHEpqSwtVew4ieffM2ltINKEmDphRL--WiHxeCNPeK2R4GT73v57VnVzDFRohIhFAgq27zXQX_W3Lt2JNP34f8IKOmslqJNqvSctoKfdqQtJVk3OzV7PJ9__8vdl8DNGb3y_SEzRkxSItD6tashdG7dxheObpyabk3SSw_2unCYxbX-FPZNBen9_RSa97Qe"/>
+<div class="absolute bottom-2 left-2 bg-surface text-on-surface px-2 py-1 rounded font-label-sm text-label-sm flex items-center gap-1 border border-outline">
+<span class="material-symbols-outlined text-[14px]">picture_as_pdf</span> PDF
+                        </div>
+</div>
+<div class="p-4 flex flex-col gap-3">
+<h3 class="font-title-md text-title-md text-on-surface line-clamp-2 leading-tight">Advanced Quantum Mechanics - Midterm Guide</h3>
+<div class="flex items-center gap-2 text-on-surface-variant">
+<div class="w-6 h-6 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container font-label-sm text-[10px] border border-outline">JD</div>
+<span class="font-label-sm text-label-sm">John Doe</span>
+</div>
+<div class="flex items-center justify-between mt-1 pt-3 border-t border-outline-variant">
+<div class="flex gap-4">
+<div class="flex items-center gap-1 text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px] text-error" style="font-variation-settings: 'FILL' 1;">favorite</span> 1.2k
+                                </div>
+<div class="flex items-center gap-1 text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px]">download</span> 850
+                                </div>
+</div>
+<button class="bg-primary-container text-on-primary-container px-3 py-1.5 rounded border border-outline font-label-sm text-label-sm shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] active:translate-y-0.5 active:shadow-none transition-all">
+                                GET
+                            </button>
+</div>
+</div>
+</div>
+<!-- Note Card 2 -->
+<div class="min-w-[280px] w-[280px] md:min-w-[320px] bg-surface-container-lowest border-2 border-outline rounded-xl flex flex-col hard-shadow overflow-hidden flex-shrink-0 relative group">
+<div class="absolute top-3 right-3 z-10 bg-surface-container text-on-surface px-3 py-1 rounded-full font-label-sm text-label-sm border border-outline shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+                        $2.99
+                    </div>
+<div class="h-40 bg-surface-container-high relative border-b-2 border-outline">
+<img alt="Notes thumbnail" class="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity" data-alt="A striking close-up of a digital tablet screen displaying colorful, meticulously drawn anatomical diagrams against a bright white background. A stylus rests on the edge of the tablet. The environment is vibrant and starkly lit, emphasizing high-contrast visuals appropriate for a high-speed academic exchange interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTRF3RFjMuwL6cIQbQxxxnjdd121CAvaZgSgM6WGGZ0M0NkDj6uWiFwB01f_swx4wlaoUAlSWvP6rFiEJBYL4fZ0kLiJFKTR-l-nuHfn5YfAhP6AYk34rp-UPzP0Acfy9cAuRbE__LUsztZXZFiYnmrO9oJvaKo3TuxXoXfcv9o1XG6kS3Sl2iuEcvkv9CwClUUn2niuUZ6Y_T9-4g1ke0dtBVdVrKsQNieFiK2BjVxt4xmpSG5MzWq2PVRo2WBc3Gu9cr0BYzFqGG"/>
+<div class="absolute bottom-2 left-2 bg-surface text-on-surface px-2 py-1 rounded font-label-sm text-label-sm flex items-center gap-1 border border-outline">
+<span class="material-symbols-outlined text-[14px]">tablet_mac</span> GoodNotes
+                        </div>
+</div>
+<div class="p-4 flex flex-col gap-3">
+<h3 class="font-title-md text-title-md text-on-surface line-clamp-2 leading-tight">Human Anatomy 101 - Full Semester Mindmaps</h3>
+<div class="flex items-center gap-2 text-on-surface-variant">
+<div class="w-6 h-6 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container font-label-sm text-[10px] border border-outline">AS</div>
+<span class="font-label-sm text-label-sm">Alice Smith <span class="material-symbols-outlined text-[12px] text-primary align-middle" style="font-variation-settings: 'FILL' 1;">verified</span></span>
+</div>
+<div class="flex items-center justify-between mt-1 pt-3 border-t border-outline-variant">
+<div class="flex gap-4">
+<div class="flex items-center gap-1 text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px] text-error" style="font-variation-settings: 'FILL' 1;">favorite</span> 3.4k
+                                </div>
+<div class="flex items-center gap-1 text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px]">download</span> 2.1k
+                                </div>
+</div>
+<button class="bg-primary text-on-primary px-3 py-1.5 rounded border border-outline font-label-sm text-label-sm shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] active:translate-y-0.5 active:shadow-none transition-all">
+                                BUY
+                            </button>
+</div>
+</div>
+</div>
+<!-- Note Card 3 -->
+<div class="min-w-[280px] w-[280px] md:min-w-[320px] bg-surface-container-lowest border-2 border-outline rounded-xl flex flex-col hard-shadow overflow-hidden flex-shrink-0 relative group">
+<div class="absolute top-3 right-3 z-10 bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full font-label-sm text-label-sm border border-outline shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+                        FREE
+                    </div>
+<div class="h-40 bg-surface-container-high relative border-b-2 border-outline">
+<img alt="Notes thumbnail" class="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity" data-alt="A dynamic, top-down perspective of scattered flashcards featuring complex math equations on a pristine white desk. The bright overhead lighting casts sharp, minimal shadows, highlighting the primary colors of sticky notes attached to the cards. The aesthetic is clean, fast-paced, and highly legible." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBnDfwuA1Y2e04qhv1xEUHiM_O4O6nbNl6JInW6FDkRDbwzIFfV2LhqgQ7Ns8gH1iQtW9libUcfTJVssmVRhopTC605bBFgvq-tdyZKLJwk8FKkPhuJ1DEPv1mDWQQ0qdXN2Xkq2HqBHzqn_wYtx378fYf_NMVRw51DsX1z5Uf6gNwlGY9-RbuvL6B5IvGPDsjz5baUcxqCDpT3tYIAdRIxL3CIDYOjArY1HM0APDAS9IdMLosxkjKZ38zl_bG6ZCkxzZb5foolBDLG"/>
+<div class="absolute bottom-2 left-2 bg-surface text-on-surface px-2 py-1 rounded font-label-sm text-label-sm flex items-center gap-1 border border-outline">
+<span class="material-symbols-outlined text-[14px]">picture_as_pdf</span> PDF
+                        </div>
+</div>
+<div class="p-4 flex flex-col gap-3">
+<h3 class="font-title-md text-title-md text-on-surface line-clamp-2 leading-tight">Linear Algebra Formula Cheat Sheet</h3>
+<div class="flex items-center gap-2 text-on-surface-variant">
+<div class="w-6 h-6 rounded-full bg-tertiary-container flex items-center justify-center text-on-tertiary-container font-label-sm text-[10px] border border-outline">MR</div>
+<span class="font-label-sm text-label-sm">Mike Ross</span>
+</div>
+<div class="flex items-center justify-between mt-1 pt-3 border-t border-outline-variant">
+<div class="flex gap-4">
+<div class="flex items-center gap-1 text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px] text-error" style="font-variation-settings: 'FILL' 1;">favorite</span> 890
+                                </div>
+<div class="flex items-center gap-1 text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px]">download</span> 620
+                                </div>
+</div>
+<button class="bg-primary-container text-on-primary-container px-3 py-1.5 rounded border border-outline font-label-sm text-label-sm shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] active:translate-y-0.5 active:shadow-none transition-all">
+                                GET
+                            </button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (Shared Component) - Visible only on Mobile -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center bg-surface-container py-2 border-t border-outline-variant rounded-t-xl shadow-[0_-4px_0px_0px_rgba(0,0,0,0.05)]">
+<!-- Active Tab: Home -->
+<button class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-xl px-4 py-1 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] active:scale-95 transition-transform duration-75">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-sm text-label-sm mt-1">Home</span>
+</button>
+<!-- Inactive Tabs -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:text-primary active:scale-95 transition-transform duration-75">
+<span class="material-symbols-outlined">grid_view</span>
+<span class="font-label-sm text-label-sm mt-1">Browse</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:text-primary active:scale-95 transition-transform duration-75">
+<span class="material-symbols-outlined">add_box</span>
+<span class="font-label-sm text-label-sm mt-1">Upload</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:text-primary active:scale-95 transition-transform duration-75">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-label-sm mt-1">Profile</span>
+</button>
+</nav>
+</body></html>

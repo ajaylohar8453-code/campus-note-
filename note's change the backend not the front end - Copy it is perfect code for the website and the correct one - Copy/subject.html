@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Subject Browse - CampusNotes</title>
+    <link rel="icon" type="image/png" href="favicon.png"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@800&amp;family=Inter:wght@400;700&amp;display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed": "#70fbc4",
+                    "surface": "#f8f9fa",
+                    "on-error": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "inverse-primary": "#50dea9",
+                    "on-primary-container": "#00412d",
+                    "on-primary-fixed-variant": "#005139",
+                    "error": "#ba1a1a",
+                    "secondary-fixed-dim": "#ecc228",
+                    "outline": "#6c7a72",
+                    "surface-bright": "#f8f9fa",
+                    "surface-dim": "#d9dadb",
+                    "tertiary-fixed-dim": "#bec6e0",
+                    "surface-tint": "#006c4d",
+                    "tertiary-container": "#9aa2bb",
+                    "secondary-container": "#fed33a",
+                    "on-tertiary-fixed": "#131b2e",
+                    "tertiary-fixed": "#dae2fd",
+                    "error-container": "#ffdad6",
+                    "secondary-fixed": "#ffe082",
+                    "on-surface-variant": "#3c4a42",
+                    "primary-container": "#12b886",
+                    "inverse-surface": "#2e3132",
+                    "on-tertiary-container": "#31384d",
+                    "secondary": "#725c00",
+                    "inverse-on-surface": "#f0f1f2",
+                    "tertiary": "#565e74",
+                    "background": "#f8f9fa",
+                    "surface-container": "#edeeef",
+                    "on-secondary": "#ffffff",
+                    "on-primary-fixed": "#002115",
+                    "surface-container-low": "#f3f4f5",
+                    "on-surface": "#191c1d",
+                    "on-secondary-fixed": "#231b00",
+                    "on-background": "#191c1d",
+                    "on-secondary-container": "#715b00",
+                    "primary-fixed-dim": "#50dea9",
+                    "on-secondary-fixed-variant": "#564500",
+                    "on-primary": "#ffffff",
+                    "surface-container-high": "#e7e8e9",
+                    "on-error-container": "#93000a",
+                    "on-tertiary": "#ffffff",
+                    "primary": "#006c4d",
+                    "outline-variant": "#bbcac0",
+                    "surface-container-highest": "#e1e3e4",
+                    "on-tertiary-fixed-variant": "#3f465c",
+                    "surface-variant": "#e1e3e4"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-mobile": "16px",
+                    "container-max": "1280px",
+                    "margin-desktop": "32px",
+                    "stack-md": "16px",
+                    "gutter": "16px",
+                    "stack-sm": "8px",
+                    "stack-lg": "32px"
+            },
+            "fontFamily": {
+                    "body-md": ["Inter"],
+                    "headline-lg-mobile": ["Hanken Grotesk"],
+                    "label-sm": ["Inter"],
+                    "headline-xl": ["Hanken Grotesk"],
+                    "headline-lg": ["Hanken Grotesk"],
+                    "title-md": ["Inter"]
+            },
+            "fontSize": {
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "800"}],
+                    "label-sm": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                    "headline-xl": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "800"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "title-md": ["18px", {"lineHeight": "1.4", "fontWeight": "700"}]
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+        select {
+            background-image: none !important;
+            padding-right: 2.5rem !important;
+        }
+        .hard-shadow {
+            box-shadow: 4px 4px 0px 0px rgba(0,0,0,1);
+        }
+        .hard-shadow-sm {
+            box-shadow: 2px 2px 0px 0px rgba(0,0,0,1);
+        }
+        .hard-shadow:active, .hard-shadow-sm:active {
+            box-shadow: none;
+            transform: translateY(2px) translateX(2px);
+        }
+        .empty-state {
+            width: 100%;
+            padding: 2rem;
+            text-align: center;
+            border: 2px dashed #bbcac0;
+            border-radius: 0.75rem;
+            color: #3c4a42;
+            background-color: #f3f4f5;
+            grid-column: 1 / -1;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Premium Aesthetic navbar */
+        .premium-nav {
+            backdrop-filter: blur(12px);
+            background-color: rgba(248, 249, 250, 0.85) !important;
+            border-bottom: 2px solid #bbcac0;
+            box-shadow: 0 4px 20px -2px rgba(0, 108, 77, 0.05), 4px 4px 0px 0px rgba(0, 0, 0, 0.9);
+        }
+        .premium-logo {
+            background: linear-gradient(135deg, #006c4d 0%, #12b886 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            transition: transform 0.2s ease;
+        }
+        .premium-logo:hover {
+            transform: scale(1.03);
+        }
+        .nav-link {
+            font-family: 'Inter', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: #3c4a42;
+            padding: 0.5rem 1.25rem;
+            border-radius: 9999px;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 2px solid transparent;
+        }
+        .nav-link:hover {
+            background-color: rgba(0, 108, 77, 0.08);
+            color: #006c4d;
+        }
+        .nav-link.active {
+            background-color: #fed33a !important;
+            color: #715b00 !important;
+            border: 2px solid #725c00 !important;
+            box-shadow: 2px 2px 0px 0px rgba(0,0,0,1) !important;
+        }
+        @keyframes ring {
+            0% { transform: rotate(0); }
+            15% { transform: rotate(10deg); }
+            30% { transform: rotate(-10deg); }
+            45% { transform: rotate(7deg); }
+            60% { transform: rotate(-7deg); }
+            75% { transform: rotate(3deg); }
+            85% { transform: rotate(-3deg); }
+            100% { transform: rotate(0); }
+        }
+        .bell-btn:hover .material-symbols-outlined {
+            animation: ring 0.6s ease-in-out;
+            color: #006c4d;
+        }
+        .premium-signin {
+            background-color: #006c4d !important;
+            color: #ffffff !important;
+            font-family: 'Inter', sans-serif;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.07em;
+            padding: 0.55rem 1.25rem;
+            border-radius: 0.5rem;
+            border: 2px solid #191c1d;
+            box-shadow: 3px 3px 0px 0px rgba(0,0,0,1);
+            transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .premium-signin:hover {
+            background-color: #12b886 !important;
+            color: #00412d !important;
+            transform: translateY(-2px) translateX(-2px);
+            box-shadow: 5px 5px 0px 0px rgba(0,0,0,1);
+        }
+        .premium-signin:active {
+            transform: translateY(1px) translateX(1px);
+            box-shadow: 1px 1px 0px 0px rgba(0,0,0,1);
+        }
+    </style>
+    <!-- Add module script link to app.js -->
+    <script type="module" src="js/app.js"></script>
+</head>
+<body class="bg-surface text-on-surface font-body-md antialiased pt-24 pb-24 md:pb-8 min-h-screen flex flex-col items-center">
+
+<!-- TopNavBar -->
+<nav class="premium-nav fixed top-0 left-0 w-full z-50 flex flex-col items-center px-margin-mobile py-stack-md border-b-2">
+    <div class="w-full max-w-container-max flex justify-between items-center">
+        <div class="flex items-center gap-8">
+            <a href="index.html" class="premium-logo flex items-center gap-2 font-headline-lg-mobile text-headline-lg-mobile font-extrabold md:font-headline-lg md:text-headline-lg tracking-tight">
+                <span class="material-symbols-outlined text-[28px] md:text-[32px] text-primary" style="font-variation-settings: 'FILL' 1;">auto_stories</span>
+                <span>CampusNotes</span>
+            </a>
+            <!-- Desktop Navigation -->
+            <div class="hidden md:flex gap-6 items-center">
+                <a class="nav-link" href="index.html" data-route="home">Home</a>
+                <a class="nav-link" href="subject.html" data-route="browse">Browse</a>
+                <a class="nav-link" href="upload.html" data-route="upload">Upload</a>
+                <a class="nav-link" href="profile.html" data-route="profile">Profile</a>
+            </div>
+        </div>
+        <div class="flex items-center gap-4 text-primary">
+            <button class="bell-btn hover:bg-primary-container p-2 rounded transition-colors active:translate-y-1 duration-100 flex items-center justify-center">
+                <span class="material-symbols-outlined">notifications</span>
+            </button>
+            
+            <!-- Auth Links -->
+            <a href="login.html" data-login-link class="premium-signin">
+                SIGN IN
+            </a>
+            
+            <div data-auth-link class="hidden flex items-center gap-3 ml-2">
+                <a href="profile.html" class="w-10 h-10 rounded-full border-2 border-outline overflow-hidden hard-shadow-sm flex items-center justify-center bg-secondary-container text-on-secondary-container font-bold text-sm hover:scale-105 transition-transform">
+                    <span id="navbarAvatar">US</span>
+                </a>
+                <button data-logout-button class="text-error font-label-sm text-label-sm hover:underline font-bold uppercase transition-all">
+                    Logout
+                </button>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- Main Container -->
+<main class="w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-stack-lg flex-grow flex flex-col md:flex-row gap-8">
+    <!-- Sidebar Filters (Desktop) -->
+    <aside class="hidden md:block w-64 flex-shrink-0">
+        <div class="sticky top-24 border-2 border-outline-variant p-4 rounded-lg bg-surface-container-lowest hard-shadow">
+            <h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-4">Filters</h2>
+            
+            <!-- Semester Radio Filters -->
+            <div class="mb-6">
+                <h3 class="font-title-md text-title-md text-on-surface-variant mb-2">Semester</h3>
+                <div class="flex flex-col gap-2">
+                    <label class="flex items-center gap-2 cursor-pointer group">
+                        <input class="form-radio text-primary focus:ring-primary h-5 w-5 border-2 border-outline" name="semester" type="radio" value="" checked/>
+                        <span class="font-body-md text-body-md text-on-surface group-hover:text-primary transition-colors">All Semesters</span>
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer group">
+                        <input class="form-radio text-primary focus:ring-primary h-5 w-5 border-2 border-outline" name="semester" type="radio" value="SEM 1"/>
+                        <span class="font-body-md text-body-md text-on-surface group-hover:text-primary transition-colors">Sem 1</span>
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer group">
+                        <input class="form-radio text-primary focus:ring-primary h-5 w-5 border-2 border-outline" name="semester" type="radio" value="SEM 2"/>
+                        <span class="font-body-md text-body-md text-on-surface group-hover:text-primary transition-colors">Sem 2</span>
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer group">
+                        <input class="form-radio text-primary focus:ring-primary h-5 w-5 border-2 border-outline" name="semester" type="radio" value="SEM 3"/>
+                        <span class="font-body-md text-body-md text-on-surface group-hover:text-primary transition-colors">Sem 3</span>
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer group">
+                        <input class="form-radio text-primary focus:ring-primary h-5 w-5 border-2 border-outline" name="semester" type="radio" value="SEM 4"/>
+                        <span class="font-body-md text-body-md text-on-surface group-hover:text-primary transition-colors">Sem 4</span>
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer group">
+                        <input class="form-radio text-primary focus:ring-primary h-5 w-5 border-2 border-outline" name="semester" type="radio" value="SEM 5"/>
+                        <span class="font-body-md text-body-md text-on-surface group-hover:text-primary transition-colors">Sem 5</span>
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer group">
+                        <input class="form-radio text-primary focus:ring-primary h-5 w-5 border-2 border-outline" name="semester" type="radio" value="SEM 6"/>
+                        <span class="font-body-md text-body-md text-on-surface group-hover:text-primary transition-colors">Sem 6</span>
+                    </label>
+                </div>
+            </div>
+            
+            <!-- File Type Checkboxes -->
+            <div>
+                <h3 class="font-title-md text-title-md text-on-surface-variant mb-2">File Type</h3>
+                <div class="flex flex-col gap-2">
+                    <label class="flex items-center gap-2 cursor-pointer group">
+                        <input class="form-checkbox text-primary focus:ring-primary h-5 w-5 border-2 border-outline rounded-sm" type="checkbox" name="fileType" value="pdf"/>
+                        <span class="font-body-md text-body-md text-on-surface">PDF</span>
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer group">
+                        <input class="form-checkbox text-primary focus:ring-primary h-5 w-5 border-2 border-outline rounded-sm" type="checkbox" name="fileType" value="docx"/>
+                        <span class="font-body-md text-body-md text-on-surface group-hover:text-primary transition-colors">DOCX</span>
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer group">
+                        <input class="form-checkbox text-primary focus:ring-primary h-5 w-5 border-2 border-outline rounded-sm" type="checkbox" name="fileType" value="pptx"/>
+                        <span class="font-body-md text-body-md text-on-surface group-hover:text-primary transition-colors">PPTX</span>
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer group">
+                        <input class="form-checkbox text-primary focus:ring-primary h-5 w-5 border-2 border-outline rounded-sm" type="checkbox" name="fileType" value="image"/>
+                        <span class="font-body-md text-body-md text-on-surface group-hover:text-primary transition-colors">Images</span>
+                    </label>
+                </div>
+            </div>
+        </div>
+    </aside>
+    
+    <!-- Main Content Grid -->
+    <div class="flex-1">
+        <h1 id="subjectTitle" class="font-headline-xl text-headline-xl text-on-surface mb-2 uppercase tracking-tighter">Academic Library</h1>
+        <p id="subjectMeta" class="font-body-md text-body-md text-on-surface-variant mb-6">Subject library • All semesters</p>
+        
+        <!-- Mobile Horizontal Filters -->
+        <div class="md:hidden flex overflow-x-auto gap-2 pb-4 mb-4 hide-scrollbar">
+            <!-- Simple filter select for mobile or scrollable chips -->
+            <button class="whitespace-nowrap px-4 py-2 border-2 border-outline-variant rounded-full font-label-sm text-label-sm text-on-surface bg-surface-container-low transition-colors" onclick="const r = document.querySelector('input[name=\'semester\'][value=\'\']'); if(r){r.checked=true; r.dispatchEvent(new Event('change'));}">All Semesters</button>
+            <button class="whitespace-nowrap px-4 py-2 border-2 border-outline-variant rounded-full font-label-sm text-label-sm text-on-surface bg-surface-container-low transition-colors" onclick="const r = document.querySelector('input[name=\'semester\'][value=\'SEM 1\']'); if(r){r.checked=true; r.dispatchEvent(new Event('change'));}">Sem 1</button>
+            <button class="whitespace-nowrap px-4 py-2 border-2 border-outline-variant rounded-full font-label-sm text-label-sm text-on-surface bg-surface-container-low transition-colors" onclick="const r = document.querySelector('input[name=\'semester\'][value=\'SEM 2\']'); if(r){r.checked=true; r.dispatchEvent(new Event('change'));}">Sem 2</button>
+            <button class="whitespace-nowrap px-4 py-2 border-2 border-outline-variant rounded-full font-label-sm text-label-sm text-on-surface bg-surface-container-low transition-colors" onclick="const r = document.querySelector('input[name=\'semester\'][value=\'SEM 3\']'); if(r){r.checked=true; r.dispatchEvent(new Event('change'));}">Sem 3</button>
+            <button class="whitespace-nowrap px-4 py-2 border-2 border-outline-variant rounded-full font-label-sm text-label-sm text-on-surface bg-surface-container-low transition-colors" onclick="const r = document.querySelector('input[name=\'semester\'][value=\'SEM 4\']'); if(r){r.checked=true; r.dispatchEvent(new Event('change'));}">Sem 4</button>
+            <button class="whitespace-nowrap px-4 py-2 border-2 border-outline-variant rounded-full font-label-sm text-label-sm text-on-surface bg-surface-container-low transition-colors" onclick="const r = document.querySelector('input[name=\'semester\'][value=\'SEM 5\']'); if(r){r.checked=true; r.dispatchEvent(new Event('change'));}">Sem 5</button>
+            <button class="whitespace-nowrap px-4 py-2 border-2 border-outline-variant rounded-full font-label-sm text-label-sm text-on-surface bg-surface-container-low transition-colors" onclick="const r = document.querySelector('input[name=\'semester\'][value=\'SEM 6\']'); if(r){r.checked=true; r.dispatchEvent(new Event('change'));}">Sem 6</button>
+        </div>
+        
+        <!-- Subject Sub-Search and Subject Filter Dropdown -->
+        <div class="flex flex-col sm:flex-row gap-4 mb-8">
+            <div class="relative flex-grow">
+                <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-primary text-2xl">search</span>
+                <input id="subjectSearch" class="w-full h-16 pl-14 pr-4 bg-surface-container-lowest border-2 border-outline-variant rounded-lg font-title-md text-title-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary focus:ring-0 hard-shadow transition-shadow" placeholder="Search within notes..." type="text"/>
+            </div>
+            <div class="relative min-w-[220px]">
+                <select id="subjectFilterSelect" class="w-full h-16 pl-4 pr-10 bg-surface-container-lowest border-2 border-outline-variant rounded-lg font-title-md text-title-md text-on-surface focus:outline-none focus:border-primary focus:ring-0 hard-shadow transition-shadow appearance-none cursor-pointer">
+                    <option value="">All Subjects</option>
+                </select>
+                <span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-primary pointer-events-none">arrow_drop_down</span>
+            </div>
+        </div>
+        
+        <!-- Dynamic Note Cards Grid -->
+        <div id="subjectNotes" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+            <!-- Populated dynamically by js/app.js -->
+            <p class="col-span-full text-center text-on-surface-variant py-8">Loading library notes...</p>
+        </div>
+    </div>
+</main>
+
+<!-- BottomNavBar (Mobile) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center bg-surface-container py-2 border-t border-outline-variant rounded-t-xl shadow-[0_-4px_0px_0px_rgba(0,0,0,0.05)]">
+    <a href="index.html" data-route="home" class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:text-primary active:scale-95 transition-transform duration-75">
+        <span class="material-symbols-outlined text-2xl mb-1">home</span>
+        <span class="font-label-sm text-label-sm">Home</span>
+    </a>
+    <!-- Active Tab: Browse -->
+    <a href="subject.html" data-route="browse" class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-xl px-4 py-1 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] active:scale-95 transition-transform duration-75">
+        <span class="material-symbols-outlined text-2xl mb-1">grid_view</span>
+        <span class="font-label-sm text-label-sm">Browse</span>
+    </a>
+    <a href="upload.html" data-route="upload" class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:text-primary active:scale-95 transition-transform duration-75">
+        <span class="material-symbols-outlined text-2xl mb-1">add_box</span>
+        <span class="font-label-sm text-label-sm">Upload</span>
+    </a>
+    <a href="profile.html" data-route="profile" class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:text-primary active:scale-95 transition-transform duration-75">
+        <span class="material-symbols-outlined text-2xl mb-1">person</span>
+        <span class="font-label-sm text-label-sm">Profile</span>
+    </a>
+</nav>
+
+<!-- Live Document Preview Modal -->
+<div id="previewModal" class="fixed inset-0 z-[100] hidden flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+    <div class="bg-surface-container-lowest border-2 border-outline rounded-2xl w-full max-w-4xl h-[85vh] flex flex-col hard-shadow relative animate-in fade-in zoom-in duration-200">
+        <!-- Modal Header -->
+        <div class="flex justify-between items-center px-6 py-4 border-b-2 border-outline-variant bg-surface-container-low rounded-t-2xl">
+            <div class="flex flex-col max-w-[70%]">
+                <span class="font-label-sm text-[10px] text-primary uppercase tracking-wider">Document Live Preview</span>
+                <h3 id="previewModalTitle" class="font-title-md text-title-md text-on-surface truncate">Note Title</h3>
+            </div>
+            <div class="flex items-center gap-3">
+                <a id="previewModalDownload" href="#" target="_blank" rel="noopener" class="bg-primary text-on-primary hover:bg-primary-container hover:text-on-primary-container px-4 py-2 rounded-lg border border-outline font-label-sm text-label-sm shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] active:translate-y-0.5 active:shadow-none transition-all flex items-center gap-1.5">
+                    Download <span class="material-symbols-outlined text-[14px]">download</span>
+                </a>
+                <button onclick="window.closePreviewModal()" class="text-on-surface-variant hover:text-error hover:bg-error-container/20 p-2 rounded-lg transition-colors flex items-center justify-center">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+        </div>
+        <!-- Modal Body / Iframe Container -->
+        <div class="flex-grow bg-surface-container-low p-4 relative flex items-center justify-center rounded-b-2xl overflow-hidden">
+            <!-- Loading state indicator -->
+            <div id="previewModalLoader" class="absolute inset-0 flex flex-col items-center justify-center bg-surface-container-low z-10 gap-3">
+                <div class="animate-spin rounded-full h-10 w-10 border-4 border-primary border-t-transparent"></div>
+                <span class="font-label-sm text-label-sm text-on-surface-variant">Loading live preview...</span>
+            </div>
+            <!-- Dynamic Iframe / Preview content -->
+            <div id="previewModalContent" class="w-full h-full relative">
+                <!-- Will be dynamically injected: iframe, img, etc. -->
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

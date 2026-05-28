@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Subject Browse - Rapid Exchange</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@800&amp;family=Inter:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed": "#70fbc4",
+                    "surface": "#f8f9fa",
+                    "on-error": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "inverse-primary": "#50dea9",
+                    "on-primary-container": "#00412d",
+                    "on-primary-fixed-variant": "#005139",
+                    "error": "#ba1a1a",
+                    "secondary-fixed-dim": "#ecc228",
+                    "outline": "#6c7a72",
+                    "surface-bright": "#f8f9fa",
+                    "surface-dim": "#d9dadb",
+                    "tertiary-fixed-dim": "#bec6e0",
+                    "surface-tint": "#006c4d",
+                    "tertiary-container": "#9aa2bb",
+                    "secondary-container": "#fed33a",
+                    "on-tertiary-fixed": "#131b2e",
+                    "tertiary-fixed": "#dae2fd",
+                    "error-container": "#ffdad6",
+                    "secondary-fixed": "#ffe082",
+                    "on-surface-variant": "#3c4a42",
+                    "primary-container": "#12b886",
+                    "inverse-surface": "#2e3132",
+                    "on-tertiary-container": "#31384d",
+                    "secondary": "#725c00",
+                    "inverse-on-surface": "#f0f1f2",
+                    "tertiary": "#565e74",
+                    "background": "#f8f9fa",
+                    "surface-container": "#edeeef",
+                    "on-secondary": "#ffffff",
+                    "on-primary-fixed": "#002115",
+                    "surface-container-low": "#f3f4f5",
+                    "on-surface": "#191c1d",
+                    "on-secondary-fixed": "#231b00",
+                    "on-background": "#191c1d",
+                    "on-secondary-container": "#715b00",
+                    "primary-fixed-dim": "#50dea9",
+                    "on-secondary-fixed-variant": "#564500",
+                    "on-primary": "#ffffff",
+                    "surface-container-high": "#e7e8e9",
+                    "on-error-container": "#93000a",
+                    "on-tertiary": "#ffffff",
+                    "primary": "#006c4d",
+                    "outline-variant": "#bbcac0",
+                    "surface-container-highest": "#e1e3e4",
+                    "on-tertiary-fixed-variant": "#3f465c",
+                    "surface-variant": "#e1e3e4"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-mobile": "16px",
+                    "container-max": "1280px",
+                    "margin-desktop": "32px",
+                    "stack-md": "16px",
+                    "gutter": "16px",
+                    "stack-sm": "8px",
+                    "stack-lg": "32px"
+            },
+            "fontFamily": {
+                    "body-md": ["Inter"],
+                    "headline-lg-mobile": ["Hanken Grotesk"],
+                    "label-sm": ["Inter"],
+                    "headline-xl": ["Hanken Grotesk"],
+                    "headline-lg": ["Hanken Grotesk"],
+                    "title-md": ["Inter"]
+            },
+            "fontSize": {
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "800"}],
+                    "label-sm": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                    "headline-xl": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "800"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "title-md": ["18px", {"lineHeight": "1.4", "fontWeight": "700"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .hard-shadow {
+            box-shadow: 4px 4px 0px 0px rgba(0,0,0,1);
+        }
+        .hard-shadow-sm {
+            box-shadow: 2px 2px 0px 0px rgba(0,0,0,1);
+        }
+        .hard-shadow:active, .hard-shadow-sm:active {
+            box-shadow: none;
+            transform: translateY(2px) translateX(2px);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md antialiased pb-20 md:pb-0 pt-20">
+<!-- TopNavBar -->
+<nav class="fixed top-0 left-0 w-full z-50 flex flex-col items-center px-margin-mobile py-stack-md bg-surface shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] border-b-2 border-outline-variant">
+<div class="w-full max-w-container-max flex justify-between items-center">
+<div class="flex items-center gap-4">
+<span class="font-headline-lg-mobile text-headline-lg-mobile font-extrabold text-primary tracking-tight">Rapid Exchange</span>
+</div>
+<div class="hidden md:flex gap-6 items-center">
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:bg-primary-container transition-colors px-3 py-2 rounded" href="#">Home</a>
+<a class="font-label-sm text-label-sm text-secondary font-bold hover:bg-primary-container transition-colors px-3 py-2 rounded" href="#">Browse</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:bg-primary-container transition-colors px-3 py-2 rounded" href="#">Upload</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:bg-primary-container transition-colors px-3 py-2 rounded" href="#">Profile</a>
+</div>
+<div class="flex items-center gap-4 text-primary">
+<button class="hover:bg-primary-container p-2 rounded transition-colors active:translate-y-1 active:shadow-none duration-100"><span class="material-symbols-outlined" data-icon="notifications">notifications</span></button>
+<button class="hover:bg-primary-container p-2 rounded transition-colors active:translate-y-1 active:shadow-none duration-100"><span class="material-symbols-outlined" data-icon="shopping_cart">shopping_cart</span></button>
+<img alt="User profile" class="w-8 h-8 rounded-full border border-outline-variant hidden md:block" data-alt="A clean, brightly lit professional headshot of a young student smiling, set against a stark solid white background. The image has high contrast and sharp focus, embodying a vibrant, energetic aesthetic consistent with a modern high-velocity delivery app." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCsaCbprjGouFzdVH2dpN81Q12Ywm5xSiAy2mIZPqbSV7A9LdAuMZ1w9fCiCBwJKtAy4H_U8NA5vI-kKTFeif_Xc909HubUSu3bku8OhFEiv0GZYdbAh_QwSxATkulrsPlXau5_Fwrhbz7fUMp4O6zElT3wa8QUNAXAGZ5z_zQTxnUul7d7NjbfWngjRiA4HNrmJUTf1VCXTdnMmdvs7F2riuHIHXNvS3M67dVEJvledieyHHPBOjFQtwMu-DTyfznWkZNrbAAZDSzt"/>
+</div>
+</div>
+</nav>
+<main class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-stack-lg flex flex-col md:flex-row gap-8">
+<!-- Sidebar Filters (Desktop) -->
+<aside class="hidden md:block w-64 flex-shrink-0">
+<div class="sticky top-24 border-2 border-outline-variant p-4 rounded-lg bg-surface-container-lowest hard-shadow">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-4">Filters</h2>
+<div class="mb-6">
+<h3 class="font-title-md text-title-md text-on-surface-variant mb-2">Semester</h3>
+<div class="flex flex-col gap-2">
+<label class="flex items-center gap-2 cursor-pointer group">
+<input class="form-radio text-primary focus:ring-primary h-5 w-5 border-2 border-outline" name="semester" type="radio"/>
+<span class="font-body-md text-body-md text-on-surface group-hover:text-primary transition-colors">Sem 1</span>
+</label>
+<label class="flex items-center gap-2 cursor-pointer group">
+<input checked="" class="form-radio text-primary focus:ring-primary h-5 w-5 border-2 border-outline" name="semester" type="radio"/>
+<span class="font-body-md text-body-md font-bold text-secondary">Sem 2</span>
+</label>
+<label class="flex items-center gap-2 cursor-pointer group">
+<input class="form-radio text-primary focus:ring-primary h-5 w-5 border-2 border-outline" name="semester" type="radio"/>
+<span class="font-body-md text-body-md text-on-surface group-hover:text-primary transition-colors">Sem 3</span>
+</label>
+<label class="flex items-center gap-2 cursor-pointer group">
+<input class="form-radio text-primary focus:ring-primary h-5 w-5 border-2 border-outline" name="semester" type="radio"/>
+<span class="font-body-md text-body-md text-on-surface group-hover:text-primary transition-colors">Sem 4</span>
+</label>
+</div>
+</div>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface-variant mb-2">File Type</h3>
+<div class="flex flex-col gap-2">
+<label class="flex items-center gap-2 cursor-pointer group">
+<input checked="" class="form-checkbox text-primary focus:ring-primary h-5 w-5 border-2 border-outline rounded-sm" type="checkbox"/>
+<span class="font-body-md text-body-md font-bold text-on-surface">PDF</span>
+</label>
+<label class="flex items-center gap-2 cursor-pointer group">
+<input class="form-checkbox text-primary focus:ring-primary h-5 w-5 border-2 border-outline rounded-sm" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface group-hover:text-primary transition-colors">DOCX</span>
+</label>
+<label class="flex items-center gap-2 cursor-pointer group">
+<input class="form-checkbox text-primary focus:ring-primary h-5 w-5 border-2 border-outline rounded-sm" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface group-hover:text-primary transition-colors">Images</span>
+</label>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<div class="flex-1">
+<h1 class="font-headline-xl text-headline-xl text-on-surface mb-2 uppercase tracking-tighter">Database Management Systems</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">CS201 • Semester 2 • 142 Resources Available</p>
+<!-- Mobile Horizontal Filters -->
+<div class="md:hidden flex overflow-x-auto gap-2 pb-4 mb-4 hide-scrollbar">
+<button class="whitespace-nowrap px-4 py-2 border-2 border-outline-variant rounded-full font-label-sm text-label-sm text-on-surface hover:bg-surface-container transition-colors">Sem 1</button>
+<button class="whitespace-nowrap px-4 py-2 border-2 border-secondary bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-bold rounded-full hard-shadow-sm transition-all active:translate-y-0.5 active:translate-x-0.5 active:shadow-none">Sem 2</button>
+<button class="whitespace-nowrap px-4 py-2 border-2 border-outline-variant rounded-full font-label-sm text-label-sm text-on-surface hover:bg-surface-container transition-colors">Sem 3</button>
+<button class="whitespace-nowrap px-4 py-2 border-2 border-outline-variant rounded-full font-label-sm text-label-sm text-on-surface hover:bg-surface-container transition-colors">PDF Only</button>
+</div>
+<!-- Subject Sub-Search -->
+<div class="relative w-full mb-8">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-primary text-2xl" data-icon="search">search</span>
+<input class="w-full h-16 pl-14 pr-4 bg-surface-container-lowest border-2 border-outline-variant rounded-lg font-title-md text-title-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary focus:ring-0 hard-shadow transition-shadow" placeholder="Search within DBMS notes..." type="text"/>
+</div>
+<!-- Note Cards Grid -->
+<div class="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6">
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest border-2 border-outline-variant rounded-lg overflow-hidden flex flex-col group hover:-translate-y-1 hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] transition-all cursor-pointer">
+<div class="h-32 bg-surface-container-low border-b-2 border-outline-variant flex items-center justify-center relative">
+<span class="material-symbols-outlined text-4xl text-outline-variant" data-icon="description">description</span>
+<div class="absolute top-2 right-2 bg-primary-container text-on-primary-container font-label-sm text-label-sm px-2 py-1 border border-outline rounded shadow-sm">Free</div>
+</div>
+<div class="p-3 flex flex-col flex-1">
+<h3 class="font-title-md text-title-md text-on-surface leading-tight mb-1 line-clamp-2">DBMS Unit 1 Complete Notes</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-2">PDF • Uploaded by Ajay</p>
+<div class="flex items-center gap-3 mt-auto pt-2 border-t border-outline-variant/30">
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm text-error" data-icon="favorite" data-weight="fill">favorite</span>
+<span class="font-label-sm text-label-sm">20</span>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm" data-icon="download">download</span>
+<span class="font-label-sm text-label-sm">100</span>
+</div>
+<button class="ml-auto text-primary hover:text-secondary transition-colors">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest border-2 border-outline-variant rounded-lg overflow-hidden flex flex-col group hover:-translate-y-1 hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] transition-all cursor-pointer">
+<div class="h-32 bg-surface-container-low border-b-2 border-outline-variant flex items-center justify-center relative">
+<span class="material-symbols-outlined text-4xl text-outline-variant" data-icon="image">image</span>
+<div class="absolute top-2 left-2 bg-secondary text-on-secondary font-label-sm text-label-sm px-2 py-1 border border-outline rounded shadow-sm">Verified</div>
+<div class="absolute top-2 right-2 bg-surface text-on-surface font-label-sm text-label-sm px-2 py-1 border border-outline rounded shadow-sm">$2</div>
+</div>
+<div class="p-3 flex flex-col flex-1">
+<h3 class="font-title-md text-title-md text-on-surface leading-tight mb-1 line-clamp-2">ER Diagrams Cheatsheet</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-2">IMG • Uploaded by Sarah</p>
+<div class="flex items-center gap-3 mt-auto pt-2 border-t border-outline-variant/30">
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm text-error" data-icon="favorite" data-weight="fill">favorite</span>
+<span class="font-label-sm text-label-sm">45</span>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm" data-icon="download">download</span>
+<span class="font-label-sm text-label-sm">312</span>
+</div>
+<button class="ml-auto text-primary hover:text-secondary transition-colors">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-lowest border-2 border-outline-variant rounded-lg overflow-hidden flex flex-col group hover:-translate-y-1 hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] transition-all cursor-pointer">
+<div class="h-32 bg-surface-container-low border-b-2 border-outline-variant flex items-center justify-center relative">
+<span class="material-symbols-outlined text-4xl text-outline-variant" data-icon="description">description</span>
+<div class="absolute top-2 right-2 bg-primary-container text-on-primary-container font-label-sm text-label-sm px-2 py-1 border border-outline rounded shadow-sm">Free</div>
+</div>
+<div class="p-3 flex flex-col flex-1">
+<h3 class="font-title-md text-title-md text-on-surface leading-tight mb-1 line-clamp-2">Normalization Past Papers</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-2">PDF • Uploaded by Prof. X</p>
+<div class="flex items-center gap-3 mt-auto pt-2 border-t border-outline-variant/30">
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm text-error" data-icon="favorite" data-weight="fill">favorite</span>
+<span class="font-label-sm text-label-sm">8</span>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm" data-icon="download">download</span>
+<span class="font-label-sm text-label-sm">42</span>
+</div>
+<button class="ml-auto text-primary hover:text-secondary transition-colors">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="bg-surface-container-lowest border-2 border-outline-variant rounded-lg overflow-hidden flex flex-col group hover:-translate-y-1 hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] transition-all cursor-pointer">
+<div class="h-32 bg-surface-container-low border-b-2 border-outline-variant flex items-center justify-center relative">
+<span class="material-symbols-outlined text-4xl text-outline-variant" data-icon="text_snippet">text_snippet</span>
+<div class="absolute top-2 right-2 bg-surface text-on-surface font-label-sm text-label-sm px-2 py-1 border border-outline rounded shadow-sm">$1</div>
+</div>
+<div class="p-3 flex flex-col flex-1">
+<h3 class="font-title-md text-title-md text-on-surface leading-tight mb-1 line-clamp-2">SQL Queries Handout</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-2">DOCX • Uploaded by Mike</p>
+<div class="flex items-center gap-3 mt-auto pt-2 border-t border-outline-variant/30">
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm text-error" data-icon="favorite" data-weight="fill">favorite</span>
+<span class="font-label-sm text-label-sm">12</span>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm" data-icon="download">download</span>
+<span class="font-label-sm text-label-sm">89</span>
+</div>
+<button class="ml-auto text-primary hover:text-secondary transition-colors">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center bg-surface-container py-2 border-t border-outline-variant rounded-t-xl shadow-[0_-4px_0px_0px_rgba(0,0,0,0.05)]">
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:text-primary active:scale-95 transition-transform duration-75" href="#">
+<span class="material-symbols-outlined text-2xl mb-1" data-icon="home">home</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-xl px-4 py-1 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] active:scale-95 transition-transform duration-75" href="#">
+<span class="material-symbols-outlined text-2xl mb-1" data-icon="grid_view" data-weight="fill">grid_view</span>
+<span class="font-label-sm text-label-sm">Browse</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:text-primary active:scale-95 transition-transform duration-75" href="#">
+<span class="material-symbols-outlined text-2xl mb-1" data-icon="add_box">add_box</span>
+<span class="font-label-sm text-label-sm">Upload</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:text-primary active:scale-95 transition-transform duration-75" href="#">
+<span class="material-symbols-outlined text-2xl mb-1" data-icon="person">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</a>
+</nav>
+</body></html>

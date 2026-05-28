@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>User Profile - CampusNotes</title>
+    <link rel="icon" type="image/png" href="favicon.png"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700;800;900&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary-fixed": "#70fbc4",
+                      "surface": "#f8f9fa",
+                      "on-error": "#ffffff",
+                      "surface-container-lowest": "#ffffff",
+                      "inverse-primary": "#50dea9",
+                      "on-primary-container": "#00412d",
+                      "on-primary-fixed-variant": "#005139",
+                      "error": "#ba1a1a",
+                      "secondary-fixed-dim": "#ecc228",
+                      "outline": "#6c7a72",
+                      "surface-bright": "#f8f9fa",
+                      "surface-dim": "#d9dadb",
+                      "tertiary-fixed-dim": "#bec6e0",
+                      "surface-tint": "#006c4d",
+                      "tertiary-container": "#9aa2bb",
+                      "secondary-container": "#fed33a",
+                      "on-tertiary-fixed": "#131b2e",
+                      "tertiary-fixed": "#dae2fd",
+                      "error-container": "#ffdad6",
+                      "secondary-fixed": "#ffe082",
+                      "on-surface-variant": "#3c4a42",
+                      "primary-container": "#12b886",
+                      "inverse-surface": "#2e3132",
+                      "on-tertiary-container": "#31384d",
+                      "secondary": "#725c00",
+                      "inverse-on-surface": "#f0f1f2",
+                      "tertiary": "#565e74",
+                      "background": "#f8f9fa",
+                      "surface-container": "#edeeef",
+                      "on-secondary": "#ffffff",
+                      "on-primary-fixed": "#002115",
+                      "surface-container-low": "#f3f4f5",
+                      "on-surface": "#191c1d",
+                      "on-secondary-fixed": "#231b00",
+                      "on-background": "#191c1d",
+                      "on-secondary-container": "#715b00",
+                      "primary-fixed-dim": "#50dea9",
+                      "on-secondary-fixed-variant": "#564500",
+                      "on-primary": "#ffffff",
+                      "surface-container-high": "#e7e8e9",
+                      "on-error-container": "#93000a",
+                      "on-tertiary": "#ffffff",
+                      "primary": "#006c4d",
+                      "outline-variant": "#bbcac0",
+                      "surface-container-highest": "#e1e3e4",
+                      "on-tertiary-fixed-variant": "#3f465c",
+                      "surface-variant": "#e1e3e4"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "margin-mobile": "16px",
+                      "container-max": "1280px",
+                      "margin-desktop": "32px",
+                      "stack-md": "16px",
+                      "gutter": "16px",
+                      "stack-sm": "8px",
+                      "stack-lg": "32px"
+              },
+              "fontFamily": {
+                      "body-md": ["Inter"],
+                      "headline-lg-mobile": ["Hanken Grotesk"],
+                      "label-sm": ["Inter"],
+                      "headline-xl": ["Hanken Grotesk"],
+                      "headline-lg": ["Hanken Grotesk"],
+                      "title-md": ["Inter"]
+              },
+              "fontSize": {
+                      "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "800"}],
+                      "label-sm": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                      "headline-xl": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "800"}],
+                      "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                      "title-md": ["18px", {"lineHeight": "1.4", "fontWeight": "700"}]
+              }
+            },
+          },
+        }
+      </script>
+    <style>
+        select {
+            background-image: none !important;
+            padding-right: 2.5rem !important;
+        }
+        .empty-state {
+            width: 100%;
+            padding: 2rem;
+            text-align: center;
+            border: 2px dashed #bbcac0;
+            border-radius: 0.75rem;
+            color: #3c4a42;
+            background-color: #f3f4f5;
+            grid-column: 1 / -1;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Premium Aesthetic navbar */
+        .premium-nav {
+            backdrop-filter: blur(12px);
+            background-color: rgba(248, 249, 250, 0.85) !important;
+            border-bottom: 2px solid #bbcac0;
+            box-shadow: 0 4px 20px -2px rgba(0, 108, 77, 0.05), 4px 4px 0px 0px rgba(0, 0, 0, 0.9);
+        }
+        .premium-logo {
+            background: linear-gradient(135deg, #006c4d 0%, #12b886 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            transition: transform 0.2s ease;
+        }
+        .premium-logo:hover {
+            transform: scale(1.03);
+        }
+        .nav-link {
+            font-family: 'Inter', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: #3c4a42;
+            padding: 0.5rem 1.25rem;
+            border-radius: 9999px;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 2px solid transparent;
+        }
+        .nav-link:hover {
+            background-color: rgba(0, 108, 77, 0.08);
+            color: #006c4d;
+        }
+        .nav-link.active {
+            background-color: #fed33a !important;
+            color: #715b00 !important;
+            border: 2px solid #725c00 !important;
+            box-shadow: 2px 2px 0px 0px rgba(0,0,0,1) !important;
+        }
+        @keyframes ring {
+            0% { transform: rotate(0); }
+            15% { transform: rotate(10deg); }
+            30% { transform: rotate(-10deg); }
+            45% { transform: rotate(7deg); }
+            60% { transform: rotate(-7deg); }
+            75% { transform: rotate(3deg); }
+            85% { transform: rotate(-3deg); }
+            100% { transform: rotate(0); }
+        }
+        .bell-btn:hover .material-symbols-outlined {
+            animation: ring 0.6s ease-in-out;
+            color: #006c4d;
+        }
+        .premium-signin {
+            background-color: #006c4d !important;
+            color: #ffffff !important;
+            font-family: 'Inter', sans-serif;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.07em;
+            padding: 0.55rem 1.25rem;
+            border-radius: 0.5rem;
+            border: 2px solid #191c1d;
+            box-shadow: 3px 3px 0px 0px rgba(0,0,0,1);
+            transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .premium-signin:hover {
+            background-color: #12b886 !important;
+            color: #00412d !important;
+            transform: translateY(-2px) translateX(-2px);
+            box-shadow: 5px 5px 0px 0px rgba(0,0,0,1);
+        }
+        .premium-signin:active {
+            transform: translateY(1px) translateX(1px);
+            box-shadow: 1px 1px 0px 0px rgba(0,0,0,1);
+        }
+    </style>
+    <!-- Add module script link to app.js -->
+    <script type="module" src="js/app.js"></script>
+</head>
+<body class="bg-surface text-on-surface font-body-md antialiased pt-24 pb-24 md:pb-8 min-h-screen flex flex-col items-center">
+
+<!-- TopNavBar -->
+<nav class="premium-nav fixed top-0 left-0 w-full z-50 flex flex-col items-center px-margin-mobile py-stack-md border-b-2">
+    <div class="flex justify-between items-center w-full max-w-container-max">
+        <div class="flex items-center gap-8">
+            <a href="index.html" class="premium-logo flex items-center gap-2 font-headline-lg-mobile text-headline-lg-mobile font-extrabold md:font-headline-lg md:text-headline-lg tracking-tight">
+                <span class="material-symbols-outlined text-[28px] md:text-[32px] text-primary" style="font-variation-settings: 'FILL' 1;">auto_stories</span>
+                <span>CampusNotes</span>
+            </a>
+            <!-- Desktop Navigation -->
+            <div class="hidden md:flex gap-6 items-center">
+                <a class="nav-link" href="index.html" data-route="home">Home</a>
+                <a class="nav-link" href="subject.html" data-route="browse">Browse</a>
+                <a class="nav-link" href="upload.html" data-route="upload">Upload</a>
+                <a class="nav-link" href="profile.html" data-route="profile">Profile</a>
+            </div>
+        </div>
+        <div class="flex items-center gap-4">
+            <button class="bell-btn text-primary hover:bg-primary-container p-2 rounded-full transition-colors active:translate-y-1 duration-100 flex items-center justify-center">
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">notifications</span>
+            </button>
+            
+            <!-- Auth Links -->
+            <a href="login.html" data-login-link class="premium-signin">
+                SIGN IN
+            </a>
+            
+            <div data-auth-link class="hidden flex items-center gap-3">
+                <a href="profile.html" class="w-10 h-10 rounded-full border-2 border-outline overflow-hidden hard-shadow-sm flex items-center justify-center bg-secondary-container text-on-secondary-container font-bold text-sm hover:scale-105 transition-transform">
+                    <span id="navbarAvatar">US</span>
+                </a>
+                <button data-logout-button class="text-error font-label-sm text-label-sm hover:underline font-bold uppercase transition-all">
+                    Logout
+                </button>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- Main Content -->
+<main class="w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-stack-lg flex-grow">
+    <!-- Profile Header -->
+    <section class="flex flex-col md:flex-row items-center md:items-start gap-6 md:gap-8 mb-stack-lg">
+        <!-- Circle avatar showing uploader's initials -->
+        <div class="w-32 h-32 md:w-40 md:h-40 rounded-full border-4 border-surface bg-secondary-container text-on-secondary-container flex items-center justify-center font-bold text-4xl shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] shrink-0 relative">
+            <span id="profileAvatar">US</span>
+        </div>
+        
+        <div class="flex flex-col items-center md:items-start text-center md:text-left flex-1 w-full">
+            <div class="flex flex-wrap items-center justify-center md:justify-start gap-3 mb-1 w-full">
+                <h1 id="profileName" class="font-headline-xl text-headline-xl text-on-surface leading-tight">Student User</h1>
+                <span id="profileBadge" class="hidden font-label-sm text-[10px] bg-secondary-container text-on-secondary-container px-2 py-0.5 border border-outline rounded shadow-sm">Badge</span>
+            </div>
+            <p id="profileEmail" class="font-title-md text-title-md text-on-surface-variant mb-2">student@university.edu</p>
+            
+            <div class="flex flex-col gap-1 items-center md:items-start mb-4 text-on-surface-variant font-body-md text-sm">
+                <p id="profileAcademy" class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px] text-primary">school</span> <span id="profileInstitution">College / University</span> • <span id="profileDepartment">Branch / Major</span><span id="profileYearWrapper" class="hidden"> • <span id="profileYear"></span></span></p>
+                <p id="profileBio" class="italic text-center md:text-left max-w-md mt-1">"Bio details not updated."</p>
+            </div>
+
+            <div class="flex gap-3">
+                <button id="editProfileBtn" class="bg-primary text-on-primary font-label-sm text-label-sm px-6 py-3 rounded-DEFAULT border-2 border-primary shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:bg-on-primary-fixed-variant active:translate-y-1 active:shadow-none transition-all duration-75 uppercase tracking-wider">
+                    Edit Profile
+                </button>
+                <button id="shareProfileBtn" class="bg-surface-container text-on-surface font-label-sm text-label-sm px-4 py-3 rounded-DEFAULT border-2 border-outline hover:bg-surface-container-high transition-colors flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] active:translate-y-px active:shadow-none">
+                    <span class="material-symbols-outlined">share</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Bar -->
+    <section class="grid grid-cols-3 gap-2 md:gap-4 mb-stack-lg">
+        <div class="bg-surface-container-lowest border-2 border-outline rounded-lg p-4 text-center shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+            <div class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-primary mb-1">Active</div>
+            <div class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Status</div>
+        </div>
+        <div class="bg-surface-container-lowest border-2 border-outline rounded-lg p-4 text-center shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+            <div class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-primary mb-1">Free</div>
+            <div class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Access</div>
+        </div>
+        <div class="bg-surface-container-lowest border-2 border-outline rounded-lg p-4 text-center shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+            <div id="statsUploadsCount" class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-primary mb-1">0</div>
+            <div class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Uploads</div>
+        </div>
+    </section>
+
+    <!-- Content Area -->
+    <section>
+        <!-- Tabs -->
+        <div class="flex gap-2 mb-stack-md border-b-2 border-outline-variant pb-1 overflow-x-auto hide-scrollbar">
+            <button class="bg-primary text-on-primary font-title-md text-title-md px-6 py-2 rounded-t-lg border-2 border-b-0 border-outline shadow-[2px_0px_0px_0px_rgba(0,0,0,1)] shrink-0">
+                My Uploads
+            </button>
+        </div>
+        
+        <!-- Grid -->
+        <div id="profileNotes" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter">
+            <!-- Populated dynamically by js/app.js -->
+            <p class="col-span-full text-center text-on-surface-variant py-8">Loading your uploaded files...</p>
+        </div>
+    </section>
+</main>
+
+<!-- BottomNavBar (Mobile) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center bg-surface-container py-2 border-t border-outline-variant rounded-t-xl shadow-[0_-4px_0px_0px_rgba(0,0,0,0.05)] pb-safe">
+    <a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:text-primary active:scale-95 transition-transform duration-75" href="index.html" data-route="home">
+        <span class="material-symbols-outlined">home</span>
+        <span class="font-label-sm text-label-sm mt-1">Home</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:text-primary active:scale-95 transition-transform duration-75" href="subject.html" data-route="browse">
+        <span class="material-symbols-outlined">grid_view</span>
+        <span class="font-label-sm text-label-sm mt-1">Browse</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:text-primary active:scale-95 transition-transform duration-75" href="upload.html" data-route="upload">
+        <span class="material-symbols-outlined">add_box</span>
+        <span class="font-label-sm text-label-sm mt-1">Upload</span>
+    </a>
+    <!-- Active Tab: Profile -->
+    <a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-xl px-4 py-1 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] active:scale-95 transition-transform duration-75" href="profile.html" data-route="profile">
+        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person</span>
+        <span class="font-label-sm text-label-sm font-bold mt-1">Profile</span>
+    </a>
+</nav>
+
+<!-- Live Document Preview Modal -->
+<div id="previewModal" class="fixed inset-0 z-[100] hidden flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+    <div class="bg-surface-container-lowest border-2 border-outline rounded-2xl w-full max-w-4xl h-[85vh] flex flex-col hard-shadow relative animate-in fade-in zoom-in duration-200">
+        <!-- Modal Header -->
+        <div class="flex justify-between items-center px-6 py-4 border-b-2 border-outline-variant bg-surface-container-low rounded-t-2xl">
+            <div class="flex flex-col max-w-[70%]">
+                <span class="font-label-sm text-[10px] text-primary uppercase tracking-wider">Document Live Preview</span>
+                <h3 id="previewModalTitle" class="font-title-md text-title-md text-on-surface truncate">Note Title</h3>
+            </div>
+            <div class="flex items-center gap-3">
+                <a id="previewModalDownload" href="#" target="_blank" rel="noopener" class="bg-primary text-on-primary hover:bg-primary-container hover:text-on-primary-container px-4 py-2 rounded-lg border border-outline font-label-sm text-label-sm shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] active:translate-y-0.5 active:shadow-none transition-all flex items-center gap-1.5">
+                    Download <span class="material-symbols-outlined text-[14px]">download</span>
+                </a>
+                <button onclick="window.closePreviewModal()" class="text-on-surface-variant hover:text-error hover:bg-error-container/20 p-2 rounded-lg transition-colors flex items-center justify-center">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+        </div>
+        <!-- Modal Body / Iframe Container -->
+        <div class="flex-grow bg-surface-container-low p-4 relative flex items-center justify-center rounded-b-2xl overflow-hidden">
+            <!-- Loading state indicator -->
+            <div id="previewModalLoader" class="absolute inset-0 flex flex-col items-center justify-center bg-surface-container-low z-10 gap-3">
+                <div class="animate-spin rounded-full h-10 w-10 border-4 border-primary border-t-transparent"></div>
+                <span class="font-label-sm text-label-sm text-on-surface-variant">Loading live preview...</span>
+            </div>
+            <!-- Dynamic Iframe / Preview content -->
+            <div id="previewModalContent" class="w-full h-full relative">
+                <!-- Will be dynamically injected: iframe, img, etc. -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Edit Profile Modal -->
+<div id="editProfileModal" class="fixed inset-0 z-[100] hidden flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+    <div class="bg-surface-container-lowest border-2 border-outline rounded-2xl w-full max-w-md flex flex-col hard-shadow relative animate-in fade-in zoom-in duration-200">
+        <!-- Modal Header -->
+        <div class="flex justify-between items-center px-6 py-4 border-b-2 border-outline-variant bg-surface-container-low rounded-t-2xl">
+            <div class="flex flex-col">
+                <span class="font-label-sm text-[10px] text-primary uppercase tracking-wider">Update Account Details</span>
+                <h3 class="font-title-md text-title-md text-on-surface">Edit Profile</h3>
+            </div>
+            <button onclick="window.closeEditProfileModal()" class="text-on-surface-variant hover:text-error hover:bg-error-container/20 p-2 rounded-lg transition-colors flex items-center justify-center">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+        </div>
+        <!-- Modal Body / Form -->
+        <form id="editProfileForm" class="p-6 flex flex-col gap-4">
+            <!-- Full Name -->
+            <div class="flex flex-col gap-1.5">
+                <label class="font-label-sm text-label-sm text-on-surface-variant" for="editFullName">FULL NAME</label>
+                <input class="w-full border-2 border-outline-variant bg-surface rounded-lg px-4 py-2.5 font-body-md text-body-md text-on-surface focus:border-primary focus:ring-0 outline-none transition-colors" id="editFullName" type="text" required placeholder="e.g. Ajay Lohar"/>
+            </div>
+            <!-- Institution -->
+            <div class="flex flex-col gap-1.5">
+                <label class="font-label-sm text-label-sm text-on-surface-variant" for="editInstitution">COLLEGE / INSTITUTION</label>
+                <input class="w-full border-2 border-outline-variant bg-surface rounded-lg px-4 py-2.5 font-body-md text-body-md text-on-surface focus:border-primary focus:ring-0 outline-none transition-colors" id="editInstitution" type="text" placeholder="e.g. Indira University"/>
+            </div>
+            <!-- Department -->
+            <div class="flex flex-col gap-1.5">
+                <label class="font-label-sm text-label-sm text-on-surface-variant" for="editDepartment">DEPARTMENT / MAJOR</label>
+                <input class="w-full border-2 border-outline-variant bg-surface rounded-lg px-4 py-2.5 font-body-md text-body-md text-on-surface focus:border-primary focus:ring-0 outline-none transition-colors" id="editDepartment" type="text" placeholder="e.g. Computer Science"/>
+            </div>
+            <!-- Academic Year -->
+            <div class="flex flex-col gap-1.5">
+                <label class="font-label-sm text-label-sm text-on-surface-variant" for="editYear">ACADEMIC YEAR</label>
+                <div class="relative">
+                    <select class="w-full border-2 border-outline-variant bg-surface rounded-lg px-4 py-2.5 font-body-md text-body-md text-on-surface focus:border-primary focus:ring-0 outline-none appearance-none transition-colors" id="editYear">
+                        <option value="">Select Academic Year</option>
+                        <option value="1st Year">1st Year</option>
+                        <option value="2nd Year">2nd Year</option>
+                        <option value="3rd Year">3rd Year</option>
+                        <option value="4th Year">4th Year</option>
+                        <option value="PG / Other">PG / Other</option>
+                    </select>
+                    <span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none">expand_more</span>
+                </div>
+            </div>
+            <!-- Bio -->
+            <div class="flex flex-col gap-1.5">
+                <label class="font-label-sm text-label-sm text-on-surface-variant" for="editBio">SHORT BIO</label>
+                <textarea class="w-full border-2 border-outline-variant bg-surface rounded-lg px-4 py-2.5 font-body-md text-body-md text-on-surface focus:border-primary focus:ring-0 outline-none transition-colors h-20 resize-none" id="editBio" placeholder="e.g. Sharing academic notes for semester preparation."></textarea>
+            </div>
+            
+            <!-- Actions -->
+            <button type="submit" class="mt-2 w-full bg-primary text-on-primary border-2 border-outline rounded-xl py-3.5 font-title-md text-title-md shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] active:translate-y-1 active:shadow-none transition-all flex justify-center items-center gap-2">
+                <span class="material-symbols-outlined text-[18px]">save</span>
+                Save Changes
+            </button>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>
